@@ -1,0 +1,626 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nurhanifah — Portofolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --cream:#FBF6EF;
+    --paper:#FFFFFF;
+    --ink:#1B1712;
+    --ink-soft:#5C564C;
+    --navy:#1C2B49;
+    --signal:#F2540C;
+    --signal-soft:#FFE2CE;
+    --line:#E7DCCB;
+    --mono: 'IBM Plex Mono', monospace;
+    --display: 'Sora', sans-serif;
+    --body: 'Inter', sans-serif;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--cream);
+    color:var(--ink);
+    font-family:var(--body);
+    line-height:1.6;
+    overflow-x:hidden;
+  }
+  a{color:inherit;}
+  img{display:block;max-width:100%;}
+
+  ::selection{background:var(--signal); color:#fff;}
+
+  @media (prefers-reduced-motion: no-preference){
+    .reveal{opacity:0; transform:translateY(24px); transition:opacity .7s ease, transform .7s ease;}
+    .reveal.in{opacity:1; transform:translateY(0);}
+  }
+
+  /* ---------- Layout scaffolding ---------- */
+  .wrap{max-width:1120px; margin:0 auto; padding:0 32px;}
+  section{position:relative; padding:120px 0;}
+  @media (max-width:720px){ section{padding:80px 0;} .wrap{padding:0 20px;} }
+
+  .eyebrow{
+    font-family:var(--mono);
+    font-size:13px;
+    letter-spacing:.14em;
+    text-transform:uppercase;
+    color:var(--signal);
+    display:flex;
+    align-items:center;
+    gap:10px;
+    margin-bottom:18px;
+  }
+  .eyebrow::before{
+    content:"";
+    width:22px; height:1px; background:var(--signal);
+  }
+
+  h1,h2,h3{font-family:var(--display); color:var(--ink); font-weight:800; letter-spacing:-.01em;}
+  h2{font-size:clamp(28px,4vw,42px); margin-bottom:16px;}
+  p{color:var(--ink-soft);}
+
+  /* ---------- Signature: node path ---------- */
+  .path-rail{
+    position:fixed;
+    left:0; top:0;
+    height:100%;
+    width:64px;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    z-index:40;
+    pointer-events:none;
+  }
+  @media (max-width: 900px){ .path-rail{display:none;} }
+  .path-rail .track{
+    position:relative;
+    width:1px;
+    height:100%;
+    background:repeating-linear-gradient(to bottom, var(--line) 0 6px, transparent 6px 12px);
+  }
+  .path-rail .fill{
+    position:absolute; top:0; left:0; width:1px;
+    background:var(--signal);
+    height:0%;
+    transition:height .1s linear;
+  }
+  .path-rail .node{
+    position:absolute;
+    left:50%; transform:translate(-50%,-50%);
+    width:9px; height:9px; border-radius:50%;
+    background:var(--cream);
+    border:1.5px solid var(--ink-soft);
+    pointer-events:auto;
+  }
+  .path-rail .node.active{background:var(--signal); border-color:var(--signal); box-shadow:0 0 0 4px var(--signal-soft);}
+
+  /* ---------- Nav ---------- */
+  header.nav{
+    position:fixed; top:0; left:0; right:0; z-index:50;
+    background:rgba(251,246,239,.85);
+    backdrop-filter:blur(8px);
+    border-bottom:1px solid var(--line);
+  }
+  .nav-inner{
+    max-width:1120px; margin:0 auto; padding:18px 32px;
+    display:flex; align-items:center; justify-content:space-between;
+  }
+  .logo{
+    font-family:var(--mono); font-weight:600; font-size:15px;
+    display:flex; align-items:center; gap:8px;
+  }
+  .logo .dot{width:7px;height:7px;border-radius:50%;background:var(--signal);}
+  nav.links{display:flex; gap:28px; font-family:var(--mono); font-size:13px;}
+  nav.links a{text-decoration:none; color:var(--ink-soft); transition:color .2s;}
+  nav.links a:hover{color:var(--signal);}
+  @media (max-width:780px){ nav.links{display:none;} }
+
+  /* ---------- Hero ---------- */
+  .hero{
+    padding-top:180px;
+    padding-bottom:100px;
+    display:grid;
+    grid-template-columns:1.15fr .85fr;
+    gap:60px;
+    align-items:center;
+  }
+  @media (max-width:900px){ .hero{grid-template-columns:1fr; padding-top:140px;} }
+  .hero h1{
+    font-size:clamp(40px,6.4vw,74px);
+    line-height:1.02;
+  }
+  .hero h1 span{color:var(--signal);}
+  .hero .role{
+    font-family:var(--mono); font-size:15px; color:var(--ink-soft);
+    margin:22px 0 28px; max-width:480px;
+  }
+  .hero .cta-row{display:flex; gap:14px; flex-wrap:wrap;}
+  .btn{
+    font-family:var(--mono); font-size:13px; letter-spacing:.03em;
+    padding:13px 22px; border-radius:2px;
+    text-decoration:none; display:inline-flex; align-items:center; gap:8px;
+    border:1px solid var(--ink);
+    transition:all .2s;
+  }
+  .btn.primary{background:var(--ink); color:var(--cream);}
+  .btn.primary:hover{background:var(--signal); border-color:var(--signal);}
+  .btn.ghost{color:var(--ink); border-color:var(--line);}
+  .btn.ghost:hover{border-color:var(--ink);}
+
+  .hero-portrait{
+    position:relative;
+    aspect-ratio:3/4;
+    background:var(--navy);
+    border-radius:6px;
+    overflow:hidden;
+  }
+  .hero-portrait img{
+    position:absolute; inset:0; width:100%; height:100%; object-fit:cover;
+    mix-blend-mode:normal;
+  }
+  .hero-portrait .tag{
+    position:absolute; bottom:14px; left:14px;
+    background:var(--cream); color:var(--ink);
+    font-family:var(--mono); font-size:11px;
+    padding:6px 10px; border-radius:2px;
+  }
+  .hero-portrait .corner{
+    position:absolute; top:14px; right:14px;
+    width:34px; height:34px; border:1.5px solid rgba(255,255,255,.55);
+    border-radius:50%; display:flex; align-items:center; justify-content:center;
+  }
+  .hero-portrait .corner span{width:6px;height:6px;border-radius:50%;background:var(--signal);}
+
+  .hero-stats{display:flex; gap:34px; margin-top:44px; flex-wrap:wrap;}
+  .hero-stats div{border-left:2px solid var(--signal); padding-left:14px;}
+  .hero-stats .num{font-family:var(--display); font-weight:800; font-size:26px;}
+  .hero-stats .lbl{font-family:var(--mono); font-size:12px; color:var(--ink-soft);}
+
+  /* ---------- About ---------- */
+  .about-grid{display:grid; grid-template-columns:.9fr 1.1fr; gap:56px;}
+  @media (max-width:820px){ .about-grid{grid-template-columns:1fr;} }
+  .about-grid p{font-size:17px; margin-bottom:16px;}
+  .about-grid .lead{font-size:22px; color:var(--ink); font-family:var(--display); font-weight:600; line-height:1.4; margin-bottom:20px;}
+  .chip-row{display:flex; flex-wrap:wrap; gap:10px; margin-top:24px;}
+  .chip{
+    font-family:var(--mono); font-size:12px;
+    border:1px solid var(--line); padding:7px 12px; border-radius:20px;
+    color:var(--ink-soft); background:var(--paper);
+  }
+
+  /* ---------- Education / Timeline ---------- */
+  .timeline{display:flex; flex-direction:column; gap:0;}
+  .tl-item{
+    display:grid; grid-template-columns:140px 1fr;
+    gap:28px;
+    padding:34px 0;
+    border-top:1px solid var(--line);
+    position:relative;
+  }
+  .tl-item:last-child{border-bottom:1px solid var(--line);}
+  .tl-item .yr{font-family:var(--mono); font-size:13px; color:var(--signal); padding-top:4px;}
+  .tl-item .content h3{font-size:20px; margin-bottom:4px;}
+  .tl-item .content .school{font-family:var(--mono); font-size:12px; color:var(--ink-soft); margin-bottom:12px; display:block;}
+  .tl-item .content p{max-width:640px;}
+  .tl-photos{display:flex; gap:10px; margin-top:20px;}
+  .tl-photos img{width:96px; height:96px; object-fit:cover; border-radius:4px; border:1px solid var(--line);}
+  @media (max-width:640px){ .tl-item{grid-template-columns:1fr;} .tl-photos img{width:76px;height:76px;} }
+
+  /* ---------- Experience ---------- */
+  .exp-card{
+    background:var(--paper); border:1px solid var(--line); border-radius:8px;
+    padding:44px; display:grid; grid-template-columns:1fr 1fr; gap:40px; align-items:start;
+  }
+  @media (max-width:820px){ .exp-card{grid-template-columns:1fr; padding:28px;} }
+  .exp-card .role{font-family:var(--mono); font-size:12px; text-transform:uppercase; letter-spacing:.08em; color:var(--signal); margin-bottom:6px;}
+  .exp-card h3{font-size:24px; margin-bottom:6px;}
+  .exp-card .period{font-family:var(--mono); font-size:12px; color:var(--ink-soft); margin-bottom:18px; display:block;}
+  .exp-photos{display:grid; grid-template-columns:1fr 1fr; gap:10px;}
+  .exp-photos img{width:100%; height:130px; object-fit:cover; border-radius:4px;}
+  .exp-photos img:first-child{grid-column:1/-1; height:180px;}
+
+  /* ---------- Skills ---------- */
+  .skills-grid{display:grid; grid-template-columns:1fr 1fr; gap:60px;}
+  @media (max-width:780px){ .skills-grid{grid-template-columns:1fr; gap:36px;} }
+  .skill-col .col-label{font-family:var(--mono); font-size:12px; letter-spacing:.1em; text-transform:uppercase; color:var(--ink-soft); margin-bottom:18px; display:block; border-bottom:1px solid var(--line); padding-bottom:12px;}
+  .skill-row{
+    display:flex; gap:16px; padding:16px 0; border-bottom:1px solid var(--line);
+  }
+  .skill-row .idx{font-family:var(--mono); font-size:12px; color:var(--signal); padding-top:3px; min-width:24px;}
+  .skill-row h4{font-size:16px; font-weight:600; font-family:var(--body); margin-bottom:3px;}
+  .skill-row span{font-size:13px; color:var(--ink-soft);}
+
+  /* ---------- Projects ---------- */
+  .proj-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:20px;}
+  @media (max-width:900px){ .proj-grid{grid-template-columns:1fr;} }
+  .proj-card{
+    background:var(--paper); border:1px solid var(--line); border-radius:8px; padding:30px;
+    display:flex; flex-direction:column; gap:16px; min-height:260px;
+    transition:transform .25s, box-shadow .25s;
+  }
+  .proj-card:hover{transform:translateY(-4px); box-shadow:0 16px 30px -18px rgba(27,23,18,.25);}
+  .proj-card .num{font-family:var(--mono); font-size:12px; color:var(--ink-soft);}
+  .proj-card h3{font-size:19px; line-height:1.3;}
+  .proj-card p{font-size:14px; flex:1;}
+  .proj-card .tags{display:flex; gap:8px; flex-wrap:wrap;}
+  .proj-card .tags span{font-family:var(--mono); font-size:11px; background:var(--signal-soft); color:var(--signal); padding:4px 9px; border-radius:20px;}
+
+  /* ---------- Gallery sections (certifications/achievements) ---------- */
+  .gallery-head{display:flex; justify-content:space-between; align-items:flex-end; margin-bottom:34px; flex-wrap:wrap; gap:12px;}
+  .gallery{display:grid; grid-template-columns:repeat(4,1fr); gap:14px;}
+  @media (max-width:900px){ .gallery{grid-template-columns:repeat(2,1fr);} }
+  @media (max-width:520px){ .gallery{grid-template-columns:1fr;} }
+  .gallery figure{
+    border:1px solid var(--line); border-radius:6px; overflow:hidden; background:var(--paper);
+  }
+  .gallery img{width:100%; height:220px; object-fit:cover;}
+  .gallery figcaption{font-family:var(--mono); font-size:11px; color:var(--ink-soft); padding:10px 12px;}
+
+  .cert-list{display:grid; grid-template-columns:1fr 1fr; gap:14px;}
+  @media (max-width:780px){ .cert-list{grid-template-columns:1fr;} }
+  .cert-item{
+    border:1px solid var(--line); border-radius:6px; padding:20px 22px; background:var(--paper);
+    display:flex; justify-content:space-between; gap:14px; align-items:center;
+  }
+  .cert-item h4{font-size:15px; font-weight:600; font-family:var(--body); margin-bottom:4px;}
+  .cert-item span{font-family:var(--mono); font-size:11px; color:var(--ink-soft);}
+  .cert-item .badge{
+    font-family:var(--mono); font-size:10px; color:var(--signal); border:1px solid var(--signal-soft);
+    background:var(--signal-soft); padding:5px 10px; border-radius:20px; white-space:nowrap;
+  }
+
+  /* ---------- Hobbies ---------- */
+  .hobby-grid{display:grid; grid-template-columns:1.1fr 1fr 1fr; grid-template-rows:auto auto; gap:16px;}
+  @media (max-width:820px){ .hobby-grid{grid-template-columns:1fr 1fr;} }
+  @media (max-width:520px){ .hobby-grid{grid-template-columns:1fr;} }
+  .hobby-grid figure{border-radius:8px; overflow:hidden; position:relative; background:var(--navy);}
+  .hobby-grid img{width:100%; height:100%; object-fit:cover; display:block;}
+  .hobby-grid figcaption{
+    position:absolute; left:0; right:0; bottom:0;
+    padding:16px; font-family:var(--mono); font-size:12px; color:#fff;
+    background:linear-gradient(to top, rgba(0,0,0,.6), transparent);
+  }
+  .h-tall{grid-row:span 2;}
+  .h-tall img, .h-tall{height:100%;}
+  .h-normal{height:230px;}
+
+  .hobby-text{max-width:600px; margin-bottom:40px;}
+
+  /* ---------- Contact ---------- */
+  .contact{background:var(--navy); border-radius:14px; padding:64px; color:#F4EFE6; position:relative; overflow:hidden;}
+  @media (max-width:720px){ .contact{padding:36px 26px;} }
+  .contact::before{
+    content:""; position:absolute; right:-80px; top:-80px; width:260px; height:260px;
+    border-radius:50%; border:1px solid rgba(255,255,255,.14);
+  }
+  .contact::after{
+    content:""; position:absolute; right:-30px; top:-30px; width:160px; height:160px;
+    border-radius:50%; background:var(--signal); opacity:.9;
+  }
+  .contact-inner{display:grid; grid-template-columns:1fr 1fr; gap:40px; position:relative; z-index:2;}
+  @media (max-width:820px){ .contact-inner{grid-template-columns:1fr;} }
+  .contact h2{color:#fff;}
+  .contact .eyebrow{color:var(--signal);}
+  .contact .eyebrow::before{background:var(--signal);}
+  .contact p{color:#C7CBD6;}
+  .contact-list{list-style:none; margin-top:26px;}
+  .contact-list li{
+    display:flex; justify-content:space-between; padding:14px 0; border-bottom:1px solid rgba(255,255,255,.14);
+    font-family:var(--mono); font-size:13px;
+  }
+  .contact-list li span:first-child{color:#8890A3;}
+  .contact-list a{text-decoration:none;}
+  .contact-list a:hover{color:var(--signal);}
+  .social-row{display:flex; gap:14px; margin-top:26px;}
+  .social-row a{
+    font-family:var(--mono); font-size:12px; color:#fff; border:1px solid rgba(255,255,255,.25);
+    padding:9px 16px; border-radius:20px; text-decoration:none; transition:.2s;
+  }
+  .social-row a:hover{border-color:var(--signal); color:var(--signal);}
+
+  footer{
+    text-align:center; padding:34px 0; font-family:var(--mono); font-size:11px; color:var(--ink-soft);
+  }
+</style>
+</head>
+<body>
+
+  <div class="path-rail" aria-hidden="true">
+    <div class="track">
+      <div class="fill" id="railFill"></div>
+      <div class="node" style="top:12%"></div>
+      <div class="node" style="top:24%"></div>
+      <div class="node" style="top:36%"></div>
+      <div class="node" style="top:48%"></div>
+      <div class="node" style="top:60%"></div>
+      <div class="node" style="top:72%"></div>
+      <div class="node" style="top:84%"></div>
+    </div>
+  </div>
+
+  <header class="nav">
+    <div class="nav-inner">
+      <div class="logo"><span class="dot"></span> NURHANIFAH</div>
+      <nav class="links">
+        <a href="#about">Tentang</a>
+        <a href="#education">Pendidikan</a>
+        <a href="#experience">Pengalaman</a>
+        <a href="#skills">Keahlian</a>
+        <a href="#projects">Proyek</a>
+        <a href="#contact">Kontak</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO -->
+    <section class="hero wrap" id="hero">
+      <div>
+        <div class="eyebrow">Portofolio — 2026</div>
+        <h1>Nurhanifah, merancang sistem <span>dengan ketelitian.</span></h1>
+        <p class="role">Mahasiswa Sistem Informasi, Universitas Terbuka Purwokerto — semester 7. Berlatar belakang Teknik Komputer &amp; Jaringan, dengan pengalaman kerja di bidang retail.</p>
+        <div class="cta-row">
+          <a class="btn primary" href="#projects">Lihat proyek</a>
+          <a class="btn ghost" href="#contact">Hubungi saya</a>
+        </div>
+        <div class="hero-stats">
+          <div><div class="num">7</div><div class="lbl">Semester berjalan</div></div>
+          <div><div class="num">3</div><div class="lbl">Proyek data &amp; sistem</div></div>
+          <div><div class="num">7+</div><div class="lbl">Sertifikat kompetensi</div></div>
+        </div>
+      </div>
+      <div class="hero-portrait reveal">
+        <img src="assets/hero-portrait.jpg" alt="Foto Nurhanifah">
+        <div class="corner"><span></span></div>
+        <div class="tag">Brebes, Jawa Tengah</div>
+      </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="about">
+      <div class="wrap about-grid">
+        <div class="reveal">
+          <div class="eyebrow">01 — Tentang</div>
+          <h2>Hello,</h2>
+        </div>
+        <div class="reveal">
+          <p class="lead">Aktif menempuh studi di Program Studi Sistem Informasi, Universitas Terbuka Purwokerto, sambil terus mengasah kemampuan teknis dan komunikasi.</p>
+          <p>Saya memiliki latar belakang di bidang Teknik Komputer dan Jaringan, serta pengalaman kerja sebagai pramuniaga di sektor retail. Terbiasa bekerja cepat, mampu mengelola waktu dengan baik, dan memiliki minat pengembangan diri di bidang pemrograman, komunikasi, serta penulisan kreatif.</p>
+          <div class="chip-row">
+            <span class="chip">Sistem Informasi</span>
+            <span class="chip">Jaringan Komputer</span>
+            <span class="chip">Data Mining</span>
+            <span class="chip">Analisis Sistem</span>
+            <span class="chip">Pelayanan Pelanggan</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- EDUCATION -->
+    <section id="education">
+      <div class="wrap">
+        <div class="eyebrow reveal">02 — Riwayat</div>
+        <h2 class="reveal">Education</h2>
+        <div class="timeline" style="margin-top:40px;">
+          <div class="tl-item reveal">
+            <div class="yr">2023 — Sekarang</div>
+            <div class="content">
+              <h3>Universitas Terbuka</h3>
+              <span class="school">Program Studi Sistem Informasi</span>
+              <p>Menempuh pendidikan di Universitas Terbuka program studi Sistem Informasi, yang membekali pengetahuan tentang pemrograman, basis data, jaringan, serta analisis dan perancangan sistem, sehingga siap berkarier di bidang teknologi informasi.</p>
+            </div>
+          </div>
+          <div class="tl-item reveal">
+            <div class="yr">2020 — 2023</div>
+            <div class="content">
+              <h3>SMK Negeri 1 Brebes</h3>
+              <span class="school">Teknik Komputer dan Jaringan (TKJ)</span>
+              <p>Menempuh pendidikan di SMK Negeri 1 Brebes jurusan Teknik Komputer dan Jaringan, yang membekali kemampuan merakit dan memperbaiki komputer, mengelola jaringan, serta memahami sistem operasi dan troubleshooting. Jurusan ini menekankan praktik langsung sehingga siap bekerja di bidang IT maupun melanjutkan pendidikan ke jenjang lebih tinggi.</p>
+              <div class="tl-photos">
+                <img src="assets/edu-1.jpg" alt="Dokumentasi pendidikan 1">
+                <img src="assets/edu-2.jpg" alt="Dokumentasi pendidikan 2">
+                <img src="assets/edu-3.jpg" alt="Dokumentasi pendidikan 3">
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- EXPERIENCE -->
+    <section id="experience">
+      <div class="wrap">
+        <div class="eyebrow reveal">03 — Rekam jejak</div>
+        <h2 class="reveal">Experience</h2>
+        <div class="exp-card reveal" style="margin-top:36px;">
+          <div>
+            <span class="role">Pramuniaga</span>
+            <h3>PT. Clandys Jaya Makmur</h3>
+            <span class="period">Mei 2024 — Mei 2025</span>
+            <p>Memiliki pengalaman kerja selama 1 tahun sebagai pramuniaga. Bertanggung jawab untuk melayani pelanggan dengan baik, membantu memberikan informasi produk, menata dan merapikan barang di rak display, melakukan pengecekan stok, serta menjaga kebersihan dan kerapian area penjualan. Pengalaman ini turut mengasah keterampilan komunikasi, kerja sama tim, kedisiplinan, serta kemampuan mengelola waktu secara efektif.</p>
+          </div>
+          <div class="exp-photos">
+            <img src="assets/exp-2.jpg" alt="Dokumentasi kerja 1">
+            <img src="assets/exp-1.jpg" alt="Dokumentasi kerja 2">
+            <img src="assets/exp-4.jpg" alt="Dokumentasi kerja 3">
+            <img src="assets/exp-3.jpg" alt="Dokumentasi kerja 4">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SKILLS -->
+    <section id="skills">
+      <div class="wrap">
+        <div class="eyebrow reveal">04 — Kompetensi</div>
+        <h2 class="reveal">My Skills</h2>
+        <div class="skills-grid" style="margin-top:36px;">
+          <div class="skill-col reveal">
+            <span class="col-label">Hard skills</span>
+            <div class="skill-row"><div class="idx">01</div><div><h4>Dasar Pemrograman &amp; Analisis Sistem</h4><span>DFD, flowchart, perancangan basis data</span></div></div>
+            <div class="skill-row"><div class="idx">02</div><div><h4>Pengolahan &amp; Analisis Data</h4><span>K-Means Clustering, Naive Bayes Classification</span></div></div>
+            <div class="skill-row"><div class="idx">03</div><div><h4>Microsoft Office</h4><span>Word, Excel, PowerPoint</span></div></div>
+            <div class="skill-row"><div class="idx">04</div><div><h4>Jaringan Komputer</h4><span>Instalasi, konfigurasi &amp; troubleshooting perangkat jaringan</span></div></div>
+            <div class="skill-row"><div class="idx">05</div><div><h4>Desain Grafis &amp; Editor Video</h4><span>Canva, Editor Foto, CapCut, Lightroom</span></div></div>
+          </div>
+          <div class="skill-col reveal">
+            <span class="col-label">Soft skills</span>
+            <div class="skill-row"><div class="idx">01</div><div><h4>Komunikasi &amp; Pelayanan Pelanggan</h4></div></div>
+            <div class="skill-row"><div class="idx">02</div><div><h4>Kerjasama Tim</h4></div></div>
+            <div class="skill-row"><div class="idx">03</div><div><h4>Manajemen Waktu</h4></div></div>
+            <div class="skill-row"><div class="idx">04</div><div><h4>Ketelitian &amp; Kedisiplinan</h4></div></div>
+            <div class="skill-row"><div class="idx">05</div><div><h4>Cepat Belajar Hal Baru</h4></div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROJECTS -->
+    <section id="projects">
+      <div class="wrap">
+        <div class="eyebrow reveal">05 — Karya</div>
+        <h2 class="reveal">My Projects</h2>
+        <div class="proj-grid" style="margin-top:36px;">
+          <div class="proj-card reveal">
+            <span class="num">/ 01</span>
+            <h3>Perancangan Sistem Barcode/QR Code Gudang</h3>
+            <p>Merancang Data Flow Diagram (Context Diagram, Level 1, Level 2) untuk sistem manajemen gudang berbasis barcode/QR code, mencakup alur data dari input barang hingga pelaporan stok.</p>
+            <div class="tags"><span>Sistem Analisis</span><span>DFD</span></div>
+          </div>
+          <div class="proj-card reveal">
+            <span class="num">/ 02</span>
+            <h3>Analisis Clustering Data Pertanian</h3>
+            <p>Melakukan analisis pengelompokan (clustering) dengan metode K-Means pada dataset pertanian untuk mengidentifikasi pola dan kelompok data, disusun dalam laporan terstruktur.</p>
+            <div class="tags"><span>Data Mining</span><span>K-Means</span></div>
+          </div>
+          <div class="proj-card reveal">
+            <span class="num">/ 03</span>
+            <h3>Klasifikasi Prediksi Asuransi</h3>
+            <p>Membangun model klasifikasi dengan algoritma Naive Bayes untuk memprediksi data asuransi, dari pengolahan data hingga interpretasi hasil klasifikasi.</p>
+            <div class="tags"><span>Data Mining</span><span>Naive Bayes</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CERTIFICATIONS -->
+    <section id="certifications">
+      <div class="wrap">
+        <div class="eyebrow reveal">06 — Legalitas</div>
+        <h2 class="reveal">Certifications</h2>
+        <div class="cert-list" style="margin-top:36px;">
+          <div class="cert-item reveal"><div><h4>Teknik Komputer dan Jaringan</h4><span>BNSP · KKNI Level II — Mar 2023</span></div><span class="badge">Kompetensi</span></div>
+          <div class="cert-item reveal"><div><h4>Penjahitan Upper Alas Kaki</h4><span>BNSP / LSP BDI Yogyakarta — Feb 2024</span></div><span class="badge">Kompetensi</span></div>
+          <div class="cert-item reveal"><div><h4>Junior Network Administrator</h4><span>LSP SMK Negeri 1 Brebes — Des 2022</span></div><span class="badge">Paspor Keterampilan</span></div>
+          <div class="cert-item reveal"><div><h4>Kickstart Your Web Journey</h4><span>Aksademy — Nov 2025</span></div><span class="badge">Kelulusan</span></div>
+          <div class="cert-item reveal"><div><h4>Bikin Website Gratis dengan WordPress</h4><span>Aksademy — Nov 2025</span></div><span class="badge">Partisipasi</span></div>
+          <div class="cert-item reveal"><div><h4>Intro to Data Analytics</h4><span>RevoU Mini Course — Nov 2025</span></div><span class="badge">Completion</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ACHIEVEMENTS -->
+    <section id="achievements">
+      <div class="wrap">
+        <div class="eyebrow reveal">07 — Kontribusi</div>
+        <div class="gallery-head">
+          <h2 class="reveal">Achievements</h2>
+        </div>
+
+        <p class="reveal" style="max-width:640px; margin-bottom:20px;">Praktik Kerja Lapangan di kantor DINDIKPORA Kab. Brebes, program studi Teknik Komputer dan Jaringan.</p>
+        <div class="gallery reveal">
+          <figure><img src="assets/ach-pkl-1.jpg" alt="Dokumentasi PKL 1"><figcaption>PKL — DINDIKPORA Brebes</figcaption></figure>
+          <figure><img src="assets/ach-pkl-2.jpg" alt="Dokumentasi PKL 2"><figcaption>PKL — DINDIKPORA Brebes</figcaption></figure>
+          <figure><img src="assets/ach-pkl-3.jpg" alt="Dokumentasi PKL 3"><figcaption>PKL — DINDIKPORA Brebes</figcaption></figure>
+        </div>
+
+        <p class="reveal" style="max-width:640px; margin:40px 0 20px;">Anggota KPPS pada penyelenggaraan Pemilihan Umum 2024, TPS 02 Desa Krasak, Kecamatan Brebes.</p>
+        <div class="gallery reveal">
+          <figure><img src="assets/ach-kpps-1.jpg" alt="Dokumentasi KPPS 1"><figcaption>Anggota KPPS — Pemilu 2024</figcaption></figure>
+          <figure><img src="assets/ach-kpps-2.jpg" alt="Dokumentasi KPPS 2"><figcaption>Anggota KPPS — Pemilu 2024</figcaption></figure>
+        </div>
+
+        <p class="reveal" style="max-width:640px; margin:40px 0 20px;">Peserta aktif dalam Seminar Nasional Literasi Brebesan 2026, mendukung pengembangan budaya literasi.</p>
+        <div class="gallery reveal">
+          <figure><img src="assets/ach-lit-1.jpg" alt="Dokumentasi Literasi 1"><figcaption>Seminar Literasi Brebesan</figcaption></figure>
+          <figure><img src="assets/ach-lit-2.jpg" alt="Dokumentasi Literasi 2"><figcaption>Seminar Literasi Brebesan</figcaption></figure>
+          <figure><img src="assets/ach-lit-3.jpg" alt="Dokumentasi Literasi 3"><figcaption>Seminar Literasi Brebesan</figcaption></figure>
+          <figure><img src="assets/ach-lit-4.jpg" alt="Dokumentasi Literasi 4"><figcaption>Seminar Literasi Brebesan</figcaption></figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- HOBBIES -->
+    <section id="hobbies">
+      <div class="wrap">
+        <div class="eyebrow reveal">08 — Di luar kampus</div>
+        <h2 class="reveal">My Hobbies</h2>
+        <p class="hobby-text reveal">Hobi saya adalah menggambar dan sesekali melukis sebagai cara mengekspresikan kreativitas, traveling untuk menikmati pengalaman baru serta mengenal tempat dan budaya berbeda, dan memasak yang menjadi kegiatan menyenangkan sekaligus melatih keterampilan mengolah rasa.</p>
+        <div class="hobby-grid reveal">
+          <figure class="h-tall"><img src="assets/hobby-travel.jpg" alt="Traveling"><figcaption>Traveling</figcaption></figure>
+          <figure class="h-normal"><img src="assets/hobby-painting.jpg" alt="Melukis"><figcaption>Melukis</figcaption></figure>
+          <figure class="h-normal"><img src="assets/hobby-waterfall.jpg" alt="Menjelajah alam"><figcaption>Menjelajah alam</figcaption></figure>
+          <figure class="h-normal" style="grid-column:span 2;"><img src="assets/hobby-food.jpg" alt="Memasak" style="object-position:center;"><figcaption>Memasak</figcaption></figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact">
+      <div class="wrap">
+        <div class="contact reveal">
+          <div class="contact-inner">
+            <div>
+              <div class="eyebrow">09 — Terhubung</div>
+              <h2>Thank you.</h2>
+              <p>Terbuka untuk peluang magang, kolaborasi proyek sistem informasi, atau sekadar berbincang seputar data dan jaringan.</p>
+              <div class="social-row">
+                <a href="https://instagram.com/nrhniifah_" target="_blank" rel="noopener">Instagram</a>
+                <a href="#" target="_blank" rel="noopener">LinkedIn</a>
+              </div>
+            </div>
+            <ul class="contact-list">
+              <li><span>Telepon</span><a href="tel:085641368594">0856-4136-8594</a></li>
+              <li><span>Email</span><a href="mailto:nrhanifah027@gmail.com">nrhanifah027@gmail.com</a></li>
+              <li><span>Domisili</span><span>Kec. Brebes, Kab. Brebes, Jawa Tengah</span></li>
+              <li><span>Instagram</span><a href="https://instagram.com/nrhniifah_" target="_blank" rel="noopener">@nrhniifah_</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>© 2026 Nurhanifah — Portofolio Pribadi</footer>
+
+<script>
+  // scroll reveal
+  const revealEls = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
+  }, {threshold:.12});
+  revealEls.forEach(el=>io.observe(el));
+
+  // rail progress + active node
+  const fill = document.getElementById('railFill');
+  const nodes = document.querySelectorAll('.path-rail .node');
+  function onScroll(){
+    const h = document.documentElement;
+    const scrolled = (h.scrollTop) / (h.scrollHeight - h.clientHeight);
+    fill.style.height = (scrolled*100)+'%';
+    nodes.forEach(n=>{
+      const pos = parseFloat(n.style.top)/100;
+      n.classList.toggle('active', scrolled >= pos - 0.02);
+    });
+  }
+  document.addEventListener('scroll', onScroll);
+  onScroll();
+</script>
+</body>
+</html>
